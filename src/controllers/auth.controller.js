@@ -5,7 +5,11 @@ const jwt = require("jsonwebtoken");
 // Register a new user
 exports.register = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+const { name = "", email = "", password = "" } = req.body;
+
+if (!email || !password) {
+  return res.status(400).json({ message: "Email and password are required" });
+}
 
     // Check if user already exists
     const [existing] = await pool.execute(
